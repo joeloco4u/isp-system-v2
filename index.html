@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Briefing de Diseño Web</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg-primary: #0a0e17;
+            --bg-secondary: #111827;
+            --bg-card: #1a2234;
+            --bg-input: #0d1219;
+            --border-color: #2d3a4f;
+            --border-focus: #6366f1;
+            --accent-primary: #6366f1;
+            --accent-secondary: #8b5cf6;
+            --accent-glow: rgba(99, 102, 241, 0.3);
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.6;
+            background-image: 
+                radial-gradient(ellipse at 20% 0%, rgba(99, 102, 241, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 100%, rgba(139, 92, 246, 0.06) 0%, transparent 50%);
+        }
+
+        .container {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent-primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 12px;
+        }
+
+        .header p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        .form-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 
+                0 4px 24px rgba(0, 0, 0, 0.4),
+                0 0 0 1px rgba(99, 102, 241, 0.05);
+        }
+
+        .form-group {
+            margin-bottom: 28px;
+        }
+
+        .form-group:last-of-type {
+            margin-bottom: 0;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text-primary);
+            margin-bottom: 14px;
+            padding-left: 2px;
+        }
+
+        label .required {
+            color: var(--accent-secondary);
+            margin-left: 2px;
+        }
+
+        input[type="text"],
+        input[type="email"] {
+            width: 100%;
+            padding: 14px 18px;
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: all 0.25s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus {
+            outline: none;
+            border-color: var(--border-focus);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+
+        input[type="text"]::placeholder,
+        input[type="email"]::placeholder {
+            color: var(--text-muted);
+        }
+
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .radio-option {
+            position: relative;
+        }
+
+        .radio-option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .radio-option label {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 18px;
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            margin-bottom: 0;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .radio-option label::before {
+            content: '';
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--border-color);
+            border-radius: 50%;
+            flex-shrink: 0;
+            transition: all 0.25s ease;
+        }
+
+        .radio-option input[type="radio"]:checked + label {
+            background: rgba(99, 102, 241, 0.1);
+            border-color: var(--accent-primary);
+            color: var(--text-primary);
+        }
+
+        .radio-option input[type="radio"]:checked + label::before {
+            border-color: var(--accent-primary);
+            background: var(--accent-primary);
+            box-shadow: inset 0 0 0 4px var(--bg-input);
+        }
+
+        .radio-option label:hover {
+            border-color: var(--accent-primary);
+            transform: translateX(4px);
+        }
+
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border-color), transparent);
+            margin: 32px 0;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 18px 32px;
+            background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-family: 'Inter', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px var(--accent-glow);
+        }
+
+        .submit-btn:hover::before {
+            left: 100%;
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .security-badge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 24px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .security-badge svg {
+            width: 16px;
+            height: 16px;
+            stroke: var(--accent-primary);
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                padding: 24px 16px;
+            }
+
+            .form-card {
+                padding: 24px 20px;
+                border-radius: 12px;
+            }
+
+            .header h1 {
+                font-size: 1.6rem;
+            }
+
+            .radio-option label {
+                padding: 12px 14px;
+                font-size: 0.9rem;
+            }
+
+            .submit-btn {
+                padding: 16px 24px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Briefing de Diseño Web</h1>
+            <p>Cuéntanos sobre tu proyecto y crearemos algo único</p>
+        </header>
+
+        <form class="form-card" action="https://formspree.io/f/xjgpvwoq" method="POST">
+            <div class="form-group">
+                <label for="project-name">Nombre del Proyecto <span class="required">*</span></label>
+                <input type="text" id="project-name" name="Nombre del Proyecto" placeholder="Ej: Mi Tienda Online" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Correo de contacto <span class="required">*</span></label>
+                <input type="email" id="email" name="Correo" placeholder="tu@email.com" required>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="form-group">
+                <label>Estilo Visual: ¿Qué vibra buscas?</label>
+                <div class="radio-group">
+                    <div class="radio-option">
+                        <input type="radio" id="estilo1" name="Estilo Visual" value="Profesional/Corporativo">
+                        <label for="estilo1">Profesional/Corporativo</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="estilo2" name="Estilo Visual" value="Familiar/Cercano">
+                        <label for="estilo2">Familiar/Cercano</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="estilo3" name="Estilo Visual" value="Elegante/Lujoso">
+                        <label for="estilo3">Elegante/Lujoso</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="estilo4" name="Estilo Visual" value="Minimalista/Tech">
+                        <label for="estilo4">Minimalista/Tech</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Identidad Artística: ¿Tienes logo y colores definidos?</label>
+                <div class="radio-group">
+                    <div class="radio-option">
+                        <input type="radio" id="identidad1" name="Identidad Artística" value="Sí, tengo todo">
+                        <label for="identidad1">Sí, tengo todo</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="identidad2" name="Identidad Artística" value="No, necesito que los crees">
+                        <label for="identidad2">No, necesito que los crees</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="identidad3" name="Identidad Artística" value="Solo tengo los colores">
+                        <label for="identidad3">Solo tengo los colores</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Preferencia de Tonos: ¿Qué paleta prefieres?</label>
+                <div class="radio-group">
+                    <div class="radio-option">
+                        <input type="radio" id="tonos1" name="Preferencia de Tonos" value="Oscura y Tecnológica">
+                        <label for="tonos1">Oscura y Tecnológica</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="tonos2" name="Preferencia de Tonos" value="Clara y Limpia">
+                        <label for="tonos2">Clara y Limpia</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="tonos3" name="Preferencia de Tonos" value="Colorida y Vibrante">
+                        <label for="tonos3">Colorida y Vibrante</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Complejidad: ¿Qué tipo de sitio necesitas?</label>
+                <div class="radio-group">
+                    <div class="radio-option">
+                        <input type="radio" id="complejidad1" name="Complejidad" value="One-page Landing">
+                        <label for="complejidad1">One-page Landing</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="complejidad2" name="Complejidad" value="Sitio Multi-página">
+                        <label for="complejidad2">Sitio Multi-página</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="complejidad3" name="Complejidad" value="Tienda Online">
+                        <label for="complejidad3">Tienda Online</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Público Objetivo: ¿A quién nos dirigimos?</label>
+                <div class="radio-group">
+                    <div class="radio-option">
+                        <input type="radio" id="publico1" name="Público Objetivo" value="Empresas B2B">
+                        <label for="publico1">Empresas B2B</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="publico2" name="Público Objetivo" value="Público General/Familias">
+                        <label for="publico2">Público General/Familias</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="publico3" name="Público Objetivo" value="Clientes Premium">
+                        <label for="publico3">Clientes Premium</label>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">Enviar Briefing</button>
+
+            <div class="security-badge">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+                </svg>
+                <span>Envío seguro de datos</span>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
