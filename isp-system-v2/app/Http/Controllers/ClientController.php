@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Client;
+use App\Http\Requests\StoreClientRequest;
 use Illuminate\Http\Request;
 
 class ClientController extends Controller
@@ -18,19 +19,25 @@ class ClientController extends Controller
         return view('clients.create');
     }
 
-    public function store(Request $request)
+    /**
+     * store(): Crea un nuevo cliente.
+     *
+     * NOTA: Ya NO validamos aquí con $request->validate().
+     * En lugar de eso, inyectamos StoreClientRequest como dependencia.
+     *
+     * ¿Por qué? Porque:
+     * 1. LIMPIA el controlador (menos líneas = más fácil de leer)
+     * 2. CENTRALIZA la validación (si otro método necesita las mismas reglas, las reutiliza)
+     * 3. SEPARA responsabilidades (cada clase hace una sola cosa)
+     *
+     * Laravel automáticamente ejecuta las reglas de StoreClientRequest
+     * antes de que entre al método. Si falla, redirige de vuelta con los errores.
+     */
+    public function store(StoreClientRequest $request)
     {
-        $validated = $request->validate([
-            'dni' => 'required|unique:clients',
-            'names' => 'required',
-            'lastnames' => 'required',
-            'address' => 'required',
-            'phone' => 'required',
-            'email' => 'required|email|unique:clients',
-            'status' => 'required|in:active,inactive',
-        ]);
-
-        Client::create($validated);
+        // StoreClientRequest ya validó los datos.
+        // $request->validated() devuelve SOLO los campos que pasaron la validación.
+        Client::create($request->validated());
 
         return redirect()->route('clients.index')->with('success', 'Client created successfully.');
     }
