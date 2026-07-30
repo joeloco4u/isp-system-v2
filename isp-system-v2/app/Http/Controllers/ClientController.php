@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Client;
+use App\Events\ClientCreated;
 use App\Http\Requests\StoreClientRequest;
 use Illuminate\Http\Request;
 
@@ -20,7 +21,7 @@ class ClientController extends Controller
     }
 
     /**
-     * store(): Crea un nuevo cliente.
+     * store(): Crea un nuevo cliente y dispara el evento ClientCreated.
      *
      * NOTA: Ya NO validamos aquí con $request->validate().
      * En lugar de eso, inyectamos StoreClientRequest como dependencia.
@@ -37,7 +38,17 @@ class ClientController extends Controller
     {
         // StoreClientRequest ya validó los datos.
         // $request->validated() devuelve SOLO los campos que pasaron la validación.
-        Client::create($request->validated());
+        $client = Client::create($request->validated());
+
+        // === DISPARAR EL EVENTO (ENCOLADO) ===
+        //
+        // ClientCreated::dispatch($client) encola un trabajo en segundo plano.
+        // El trabajo ejecutará ProcessClientWelcome (correo simulado + factura).
+        //
+        // Como está encolado (ShouldQueue), el sleep(3) del listener NO BLOQUEA
+        // esta pantalla. El usuario ve la respuesta AL INSTANTE,
+        // y el trabajo pesado ocurre después en segundo plano.
+        ClientCreated::dispatch($client);
 
         return redirect()->route('clients.index')->with('success', 'Client created successfully.');
     }
